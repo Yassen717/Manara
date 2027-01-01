@@ -4,7 +4,7 @@ Single source of truth. Backend agents implement EXACTLY these endpoints under g
 
 Base URL: `http://localhost:24020/api/v1` (env `PORT` on backend, `NEXT_PUBLIC_API_URL` on frontend).
 
-Auth: `Authorization: Bearer <token>` — token comes from `POST /auth/verify-otp`. Dev OTP is always `123456` when `request-otp` is called; `request-otp` also returns `devCode` for convenience.
+Auth: `Authorization: Bearer <token>` — token comes from `POST /auth/verify-otp`. The local mock provider uses OTP `123456` and returns `devCode` for the demo UI. This mock authentication is unavailable in production; the API refuses to start with `NODE_ENV=production` until real providers replace the mock providers.
 
 ## Shared types (see web/src/lib/types.ts and api/src/common/types.ts)
 
