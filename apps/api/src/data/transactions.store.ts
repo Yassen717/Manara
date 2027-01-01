@@ -1,20 +1,26 @@
 import { Transaction } from '../common/types';
 
-// Shared transaction log: wallet seeds base history; other modules (utilities,
-// payments) append entries so /wallet/transactions reflects all money movement.
+// Shared per-citizen transaction log; modules append entries so
+// /wallet/transactions reflects that citizen's money movement.
 // Replace with a real ledger persistence later.
 
-const transactions: Transaction[] = [];
+const transactions: { nin: string; transaction: Transaction }[] = [];
+const seededForNin = new Set<string>();
 
 export const TransactionsStore = {
-  all(): Transaction[] {
-    return [...transactions].sort((a, b) => b.at.localeCompare(a.at));
+  all(nin: string): Transaction[] {
+    return transactions
+      .filter((entry) => entry.nin === nin)
+      .map((entry) => entry.transaction)
+      .sort((a, b) => b.at.localeCompare(a.at));
   },
-  add(tx: Transaction): Transaction {
-    transactions.push(tx);
+  add(nin: string, tx: Transaction): Transaction {
+    transactions.push({ nin, transaction: tx });
     return tx;
   },
-  seed(list: Transaction[]) {
-    if (transactions.length === 0) transactions.push(...list);
+  seed(nin: string, list: Transaction[]) {
+    if (seededForNin.has(nin)) return;
+    transactions.push(...list.map((transaction) => ({ nin, transaction })));
+    seededForNin.add(nin);
   },
 };

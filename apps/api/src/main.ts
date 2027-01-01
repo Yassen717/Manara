@@ -5,6 +5,10 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Production startup is disabled until mock providers are replaced');
+  }
+
   const app = await NestFactory.create(AppModule, { logger: ['error', 'warn', 'log'] });
   app.setGlobalPrefix('api/v1');
   app.enableCors({ origin: [/^http:\/\/(localhost|127\.0\.0\.1):\d+$/], credentials: true });

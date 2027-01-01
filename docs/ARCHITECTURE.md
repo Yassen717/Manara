@@ -34,3 +34,4 @@ Each module's `*.service.ts` reads/writes module-local `data.ts` mock stores. To
 ## Mock identities
 
 - Seed citizen: Ahmed Al-Mansouri, NIN `119880123456` (`src/data/seed.ts`). Any NIN works at login — unknown NINs create a fresh unverified citizen.
+- Mock providers and mock authentication are development-only. The API refuses to start with `NODE_ENV=production`; replace the mock providers with real identity, persistence, and payment integrations before production deployment.
